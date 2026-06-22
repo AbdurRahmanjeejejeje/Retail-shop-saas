@@ -1,0 +1,43 @@
+{
+  "name": "simple-retail-shop-manager",
+  "version": 2,
+  "public": true,
+  "buildCommand": "npm run build",
+  "outputDirectory": "build",
+  "framework": "react",
+  "devCommand": "npm start",
+  "env": {
+    "REACT_APP_APPSCRIPT_URL": "@appscript_url",
+    "REACT_APP_GOOGLE_ANALYTICS_ID": "@ga_id",
+    "REACT_APP_SENTRY_DSN": "@sentry_dsn"
+  },
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        },
+        {
+          "key": "X-XSS-Protection",
+          "value": "1; mode=block"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        }
+      ]
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ]
+}
